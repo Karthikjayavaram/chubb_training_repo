@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Directory</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background-color: #f2f2f2;
+            color: #070000;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #3b1d6c;
+            text-align: center;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #315b7d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #24445f;
+        }
+
+        #productlist {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .product-card {
+            margin: 0;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 20px;
+            background-color: #F0FDF4;
+        }
+
+        .product-card img {
+            display: block;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            object-fit: cover;
+        }
+
+        .product-card h2 {
+            color: #1f7331;
+        }
+    </style>
+</head>
+
+<body> 
+
+    <h1>Shopping App</h1>
+
+    <button onclick="loadProducts()">Load Products</button>
+
+    <div id="productlist">
+        
+    </div>
+
+    
+
+    <script>
+
+        async function loadProducts(){
+
+
+            // fetch will return promise 
+            const response = await fetch("https://dummyjson.com/products?limit=100") ;
+            // we use await to resolve the promise and get the json data 
+            const productList = await response.json();
+
+            const product = document.getElementById("productlist");
+
+            product.innerHTML = "";
+
+            productList.products.forEach( Item => {
+                 product.innerHTML +=`
+                  <div class="product-card">
+                     <img src="${Item.images[0]}" alt="${Item.title}">
+                     <p>Description:${Item.description}</p>
+                     <h2>Price:${Item.price}</h2>
+                     <p>Category:${Item.category}</p>
+                     
+                     <p>Stock:${Item.stock}</p>
+                    <p>Rating:${Item.rating}</p>
+                </div>
+                `;
+            })
+
+        }
+
+    </script>
+
+</body>
+</html>
