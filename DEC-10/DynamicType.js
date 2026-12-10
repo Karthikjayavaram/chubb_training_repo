@@ -1,0 +1,10 @@
+let stuName = "karthik";
+console.log(typeof stuName);
+stuName = 21;
+console.log(typeof stuName);
+stuName = true;
+console.log(typeof stuName);
+stuName = null;
+console.log(typeof stuName);
+stuName = undefined;
+console.log(typeof stuName);

@@ -1,0 +1,18 @@
+Every application has atleast three layers ui,backend,databse
+
+UI layer should not communicate the database directly , it should communicate via backend(business logic)
+
+**HTTP Methods****
+Get : get the data db
+post : insert the data into db
+put : update the data in the db
+delete : deletes the data from DB
+
+API Types : api will always return json,status codes 
+
+why status codes ?
+    response should be same for same operation 
+
+XML : Heavy weight
+
+JSON : Light Weight , cross language , universal format 

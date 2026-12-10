@@ -1,0 +1,86 @@
+body {
+    margin: 0;
+    background-color: #f2f2f2;
+    color: #333333;
+    font-family: Arial, sans-serif;
+}
+
+.site-header {
+    padding: 25px;
+    background-color: #3b5b78;
+    color: white;
+    text-align: center;
+}
+
+.site-header h1 {
+    margin-bottom: 5px;
+}
+
+.site-header .role {
+    margin-top: 0;
+}
+
+nav a {
+    margin: 5px;
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    width: 900px;
+    margin: 20px auto;
+}
+
+section {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #cccccc;
+    background-color: white;
+}
+
+section h2 {
+    color: #3b5b78;
+}
+
+#skills h3,
+#contact h3 {
+    color: #4d6d8a;
+}
+
+ul {
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 8px;
+    border: 1px solid #cccccc;
+    text-align: left;
+}
+
+thead th {
+    background-color: #3b5b78;
+    color: white;
+}
+
+tbody th {
+    background-color: #e6edf2;
+}
+
+a {
+    color: #315b7d;
+}
