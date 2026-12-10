@@ -16,3 +16,7 @@ why status codes ?
 XML : Heavy weight
 
 JSON : Light Weight , cross language , universal format 
+
+dependencies : packages that are used in production as well as dev
+
+devDependencies : packages are used only for development
