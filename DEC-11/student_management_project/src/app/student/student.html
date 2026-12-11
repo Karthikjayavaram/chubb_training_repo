@@ -1,0 +1,22 @@
+<p> Child Component - Update Marks </p>
+
+<span>Mathematics</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<button (click)="decreaseMathMarks()"> - </button>
+<span>{{mathMarks()}}</span>&nbsp;
+<button (click)="increaseMathMarks()"> + </button>
+<br>
+<span>Science</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<button (click)="decreaseScienceMarks()"> - </button>
+<span>{{sciMarks()}}</span>&nbsp;&nbsp;&nbsp;
+<button (click)="increaseScienceMarks()"> + </button>
+<br>
+<span>Social</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<button (click)="decreaseSocialMarks()"> - </button>
+<span>{{socMarks()}}</span>&nbsp;&nbsp;&nbsp;
+<button (click)="increaseSocialMarks()"> + </button>
+
+<br><br><br><br>
+<button (click)="resetMarks()">Reset</button>     

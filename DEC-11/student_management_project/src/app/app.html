@@ -1,0 +1,16 @@
+<h1>Student Marks Management </h1>
+<p> Parent Component - Result Summary </p>
+
+<p>Student Name : {{stuName}}</p>
+<p> Total Marks : {{mathMarks + sciMarks + socMarks}}</p>
+<p>Percentage : {{(mathMarks + sciMarks + socMarks) / 3}}</p>
+<p> Result : {{(mathMarks + sciMarks + socMarks) / 3 >= 36 ? 'Pass' : 'Fail'}}</p>
+
+<app-student
+   [mathMarks]="mathMarks"
+   [sciMarks]="sciMarks"
+   [socMarks]="socMarks"
+   (mathMarksChanged)="updateMathMarks($event)"
+   (sciMarksChanged)="updateSciMarks($event)"
+   (socMarksChanged)="updateSocMarks($event)"
+></app-student>
