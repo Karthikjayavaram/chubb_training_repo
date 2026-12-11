@@ -4,7 +4,7 @@
 <p>Student Name : {{stuName}}</p>
 <p> Total Marks : {{mathMarks + sciMarks + socMarks}}</p>
 <p>Percentage : {{(mathMarks + sciMarks + socMarks) / 3}}</p>
-<p> Result : {{(mathMarks + sciMarks + socMarks) / 3 >= 36 ? 'Pass' : 'Fail'}}</p>
+<p> Result : {{(mathMarks + sciMarks + socMarks) / 3 >= 50 ? 'Pass' : 'Fail'}}</p>
 
 <app-student
    [mathMarks]="mathMarks"
