@@ -17,7 +17,7 @@
                 <td>{{pro.name}}</td>
                 <td>{{pro.price}}</td>
                 <td>
-                    <button [routerLink]="['/products', pro.id]">
+                    <button [routerLink]="['/product-details', pro.id, pro.name]">
     View Details
 </button>
                 </td>

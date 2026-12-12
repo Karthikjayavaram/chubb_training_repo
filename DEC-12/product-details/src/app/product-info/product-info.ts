@@ -11,6 +11,7 @@ export class ProductInfo {
   activatedRoute = inject(ActivatedRoute);
   router = inject(Router);
   productId = this.activatedRoute.snapshot.paramMap.get('id');
+  productName = this.activatedRoute.snapshot.paramMap.get('name');
    products = [
     {
       id: 1,
@@ -35,6 +36,7 @@ export class ProductInfo {
     }
   ];
    product = this.products.find(p => p.id === Number(this.productId));
+   productNameValid = this.product && this.product.name === this.productName;
      goBack() {
     this.router.navigate(['/products']);
   }
