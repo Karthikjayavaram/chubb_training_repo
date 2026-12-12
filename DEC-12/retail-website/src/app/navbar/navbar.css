@@ -1,0 +1,49 @@
+
+/* Navbar title */
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Navigation container */
+nav {
+  background-color: #222;
+  padding: 15px 25px;
+}
+
+/* Navigation list */
+ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navigation links */
+a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+
+a:hover {
+  color: orange;
+}
+
+
+input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  padding: 8px 15px;
+  background-color: orange;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

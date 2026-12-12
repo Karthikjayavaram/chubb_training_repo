@@ -1,0 +1,41 @@
+<div class="product-details-container">
+
+  @if (product) {
+
+    <div class="product-image">
+      <img [src]="product.image" [alt]="product.name">
+    </div>
+
+    <div class="product-info">
+
+      <h1>{{ product.name }}</h1>
+
+      <p class="description">{{ product.description }}</p>
+
+      <h2 class="price">₹{{ product.price }}</h2>
+
+      <p><strong>Category:</strong> {{ product.category }}</p>
+
+      
+
+      <p><strong>Rating:</strong> ⭐ {{ product.rating }}/5</p>
+
+      <div class="action-buttons">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <button class="back-btn" (click)="router.navigate(['/products'])">
+        ← Back to Products
+      </button>
+
+    </div>
+
+  } @else {
+    <h2>Product not found!</h2>
+    <button class="back-btn" (click)="router.navigate(['/products'])">
+      Back to Products
+    </button>
+  }
+
+</div>

@@ -1,0 +1,98 @@
+
+<div class="contact-container">
+
+    <h2>Contact Us</h2>
+    <p>Have questions? We'd love to hear from you!</p>
+
+    <form #contactForm="ngForm" (ngSubmit)="submitForm()">
+
+        <label>Full Name:</label>
+
+        <input type="text"
+               name="name"
+               [(ngModel)]="contact.name"
+               required
+               minlength="3"
+               #contactName="ngModel">
+
+        @if (contactName.invalid && contactName.touched) {
+            <p class="error">Enter at least 3 characters.</p>
+        }
+
+        <br><br>
+
+        <label>Email:</label>
+
+        <input type="email"
+               name="email"
+               [(ngModel)]="contact.email"
+               required
+               email
+               #contactEmail="ngModel">
+
+        @if (contactEmail.invalid && contactEmail.touched) {
+            <p class="error">Enter a valid email address.</p>
+        }
+
+        <br><br>
+
+        <label>Phone Number:</label>
+
+        <input type="tel"
+               name="phone"
+               [(ngModel)]="contact.phone"
+               required
+               pattern="[0-9]{10}"
+               #contactPhone="ngModel">
+
+        @if (contactPhone.invalid && contactPhone.touched) {
+            <p class="error">Enter a valid 10-digit phone number.</p>
+        }
+
+        <br><br>
+
+        <label>Subject:</label>
+
+        <select name="subject"
+                [(ngModel)]="contact.subject"
+                required>
+
+            <option value="">Select Subject</option>
+            <option value="Order Related">Order Related</option>
+            <option value="Product Enquiry">Product Enquiry</option>
+            <option value="Payment Issue">Payment Issue</option>
+            <option value="Return or Refund">Return or Refund</option>
+            <option value="Other">Other</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Message:</label>
+
+        <textarea name="message"
+                  [(ngModel)]="contact.message"
+                  required
+                  minlength="10"
+                  rows="5"
+                  #contactMessage="ngModel"></textarea>
+
+        @if (contactMessage.invalid && contactMessage.touched) {
+            <p class="error">Message must contain at least 10 characters.</p>
+        }
+
+        <br><br>
+
+        <button type="submit" [disabled]="contactForm.invalid">
+            Send Message
+        </button>
+
+    </form>
+
+    @if (submitted) {
+        <h3 class="success">
+            Your message has been submitted successfully!
+        </h3>
+    }
+
+</div>

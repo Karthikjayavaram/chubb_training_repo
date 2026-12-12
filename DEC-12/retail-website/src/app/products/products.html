@@ -1,0 +1,23 @@
+<p>Welcome to homepage</p>
+
+@if(productService.products){
+  <div class="product-container">
+
+  @for (pro of productService.products; track pro.id) {
+
+    <div class="product-card" [routerLink]="['/products', pro.id]">
+
+      <img src="{{pro.image}}">
+
+      <h3>{{pro.name}}</h3>
+
+      <p>{{pro.price}}</p>
+
+      <p>{{pro.description}}</p>
+
+    </div>
+
+  }
+
+</div>
+}
