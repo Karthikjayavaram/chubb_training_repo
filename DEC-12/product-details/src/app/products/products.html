@@ -1,0 +1,27 @@
+<h1>Product Details</h1>
+
+
+    <table border="1">
+    <thead>
+         <tr>
+            <th>Id</th>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Actions</th>
+         </tr>
+    </thead>
+    <tbody>
+        @for (pro of products;track pro.id){
+            <tr>
+                <td>{{pro.id}}</td>
+                <td>{{pro.name}}</td>
+                <td>{{pro.price}}</td>
+                <td>
+                    <button [routerLink]="['/products', pro.id]">
+    View Details
+</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
