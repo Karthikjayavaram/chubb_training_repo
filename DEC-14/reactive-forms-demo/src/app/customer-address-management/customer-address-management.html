@@ -1,0 +1,58 @@
+<h1 style = "text-align: center; margin-bottom: 20px;background-color: lightskyblue;">customer-address-management </h1>
+
+<form [formGroup]="customerForm" (ngSubmit)="submit()">
+  <label>Customer Name </label>
+  <input type="text" formControlName="name">
+
+  <label>Mobile Number </label>
+  <input type="text" formControlName="mobilenumber">
+
+  <h3>customer addresses</h3>
+  <div formArrayName="address">
+     @for (addr of address.controls; track $index) {
+
+            <div>
+
+                <label>Address {{ $index + 1 }}:</label>
+
+                <input type="text"
+                       [formControlName]="$index">
+
+                <button type="button"
+                        (click)="removeAddress($index)">
+                    Remove
+                </button>
+
+            </div>
+
+            <br>
+
+        } @empty {
+            <p>No addresses added.</p>
+        }
+  </div>
+
+   <button type="button" [disabled]="address.length >= 5" (click)="addAddress()">
+        Add Address
+    </button>
+
+    <br><br>
+
+    <button type="submit"
+            [disabled]="customerForm.invalid">
+        Submit
+    </button>
+
+  
+</form>
+
+
+@if(isSubmitted){
+    <p style="color: green;">Form has been submitted.</p>
+}
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ customerForm.value | json }}</pre>

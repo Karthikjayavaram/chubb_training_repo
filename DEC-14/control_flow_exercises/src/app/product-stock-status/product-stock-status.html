@@ -1,0 +1,42 @@
+<h1 style="text-align: center;"> Product Stock Status </h1>
+
+<table border="1">
+     <thead>
+         <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Buy</th>
+         </tr>
+     </thead>
+     <tbody>
+           @for(pro of products;track pro.id){
+              <tr>
+                  <td>{{pro.id}}</td>
+                  <td>{{pro.name}}</td>
+                  <td>{{pro.stock}}</td>
+                    <td>
+                        @if(pro.stock > 5){
+                            <p style="color: green;">In Stock</p>
+                        }
+                        @else if(pro.stock >=1 ){
+                            <p style="color: orange;">Low Stock</p>
+                        }
+                        @else{
+                            <p style="color: red;">Out of Stock</p>
+                            
+                        }
+                    </td>
+                  <td>
+                     <button [disabled]="!checkStatus(pro.stock)">Purchase</button>
+                  </td>
+              </tr>
+           }
+           @empty(){
+             <tr>
+                <td colspan="4">No products available</td>
+             </tr>
+           }
+     </tbody>
+</table>

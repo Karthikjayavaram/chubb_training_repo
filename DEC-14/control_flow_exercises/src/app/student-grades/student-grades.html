@@ -1,0 +1,40 @@
+<h1 style="text-align: center;"> Student Grades </h1>
+<table border="1">
+      <thead >
+          <tr>
+              <th>Name</th>
+              <th>Marks</th>
+              <th>Grade</th>
+          </tr>
+      </thead>
+      <tbody>
+          @for(student of students;track  student.name){
+              <tr>
+                  <td>{{student.name}}</td>
+                  <td>{{student.marks}}</td>
+                  <td>
+                      @if(student.marks >= 90){
+                          <p style="color: green;">A+</p>
+                      }
+                      @else if(student.marks >=75){
+                        <p style="color: blue;">A</p>
+                      }
+                      @else if(student.marks >=60){
+                        <p style="color: orange;">B</p>
+                      }
+                      @else if(student.marks >=35){
+                        <p style="color: purple;">C</p>
+                      }
+                      @else{
+                        <p style="color: red;">Fail</p>
+                      }
+                  </td>
+              </tr>
+          }
+          @empty(){
+            <tr>
+                <td colspan="3">No students found</td>
+            </tr>
+          }
+      </tbody>  
+</table>

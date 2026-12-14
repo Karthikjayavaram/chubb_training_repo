@@ -1,0 +1,56 @@
+<h1 style="text-align: center;"> Day of the Week </h1>
+
+<button (click)="checkDay(1)">1</button>
+<button (click)="checkDay(2)">2</button>
+<button (click)="checkDay(3)">3</button>
+<button (click)="checkDay(4)">4</button>
+<button (click)="checkDay(5)">5</button>
+<button (click)="checkDay(6)">6</button>
+<button (click)="checkDay(7)">7</button>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Value</th>
+            <th>Day</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (toDispaly) {
+            @for(day of day; track $index){
+                <tr>
+                <td>{{ day }}</td>
+                <td>
+                    @switch (day) {
+                        @case (1) {
+                            Monday
+                        }
+                        @case (2) {
+                            Tuesday
+                        }
+                        @case (3) {
+                            Wednesday
+                        }
+                        @case (4) {
+                            Thursday
+                        }
+                        @case (5) {
+                            Friday
+                        }
+                        @case (6) {
+                            Saturday
+                        }
+                        @case (7) {
+                            Sunday
+                        }
+                        @default {
+                            Invalid Day
+                        }
+                    }
+                </td>
+            </tr>
+            }
+        }
+    </tbody>
+</table>
