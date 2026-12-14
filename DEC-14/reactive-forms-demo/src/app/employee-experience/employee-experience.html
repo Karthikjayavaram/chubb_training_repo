@@ -1,0 +1,80 @@
+<h1 style="text-align: center; color:aqua"> Employee Form </h1>
+
+<form  [formGroup]="customerForm" (ngSubmit)="submitForm()">
+     <label>Employee Name:</label>
+     <input type="text" formControlName="empName">
+     <label>Email:</label>
+     <input type="email" formControlName="email">
+     <div formArrayName="experience">
+          @for (exp of employeeExperience.controls; track exp) {
+
+            <fieldset [formGroupName]="$index">
+
+            <div class="experience-header">
+    <p>Experience {{ $index + 1 }}</p>
+
+    <button type="button"
+            (click)="removeExperience($index)">
+        Remove Experience
+    </button>
+</div>
+
+                <label>Company Name:</label>
+                <input type="text" formControlName="companyName">
+
+                <br><br>
+
+                <label>Designation:</label>
+                <input type="text" formControlName="designation">
+
+                <br><br>
+
+                <label>Years of Experience:</label>
+                <input type="number" formControlName="yearsOfExperience">
+
+                <br><br>
+
+                <label>Previous Salary:</label>
+                <input type="number" formControlName="PreviousSalary">
+
+                <br><br>
+
+                
+
+            </fieldset>
+
+            <br>
+
+        } @empty {
+
+            <p>No experiences added.</p>
+
+        }
+
+     </div>
+
+     <div class="addExpereince">
+          <button  type="button" (click)="addExperience()">
+        Add Experience
+    </button>
+
+     </div>
+    <h3>Total Companies: {{ employeeExperience.controls.length }}</h3>
+
+    <h3>Total Experience: {{ getTotalExperience() }}</h3>
+
+    <div class="addExpereince">
+        <button type="submit"
+            [disabled]="customerForm.invalid || employeeExperience.controls.length === 0">
+        Submit Form
+    </button>
+    </div>
+     
+</form>
+
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ customerForm.value | json }}</pre>

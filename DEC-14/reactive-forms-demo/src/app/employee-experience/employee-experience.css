@@ -1,0 +1,11 @@
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.addExpereince {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}

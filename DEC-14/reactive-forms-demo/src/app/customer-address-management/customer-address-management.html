@@ -7,6 +7,16 @@
   <label>Mobile Number </label>
   <input type="text" formControlName="mobilenumber">
 
+  <label>Age </label>
+  <input type="text" formControlName="age">
+
+  @if(customerForm.get('age')?.hasError('ageInvalid')
+        && customerForm.get('age')?.touched) {
+
+        <p style="color: red;">Age must be 18 or above!</p>
+
+    }
+
   <h3>customer addresses</h3>
   <div formArrayName="address">
      @for (addr of address.controls; track $index) {
