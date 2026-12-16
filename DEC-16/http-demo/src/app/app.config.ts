@@ -5,6 +5,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { loggingInterceptor } from './logging-interceptor';
 import { headerInterceptor } from './header-interceptor';
 import { errorInterceptor } from './error-interceptor';
+import { perfmonInterceptor } from './perfmon-interceptor';
 
 
 export const appConfig: ApplicationConfig = {
@@ -13,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(
         withInterceptors([loggingInterceptor,
-          headerInterceptor,errorInterceptor
+          headerInterceptor,errorInterceptor,perfmonInterceptor
         ])
     )
   ]
