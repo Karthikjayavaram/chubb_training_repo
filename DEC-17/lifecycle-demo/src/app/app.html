@@ -21,7 +21,7 @@
 
 } -->
 
-<h1>Custom Directive Demonstration</h1>
+<!-- <h1>Custom Directive Demonstration</h1>
 
 <p appHighlight>
     Highlight this paragraph
@@ -43,4 +43,79 @@
     Normal paragraph without directive
 </p>
 
-<p appFontEnlarge="30px"> Enlarge this text by hovering on it </p>
+<p appFontEnlarge="30px"> Enlarge this text by hovering on it </p> -->
+
+<!-- <h2>Angular Pipes Demonstration</h2>
+
+<p>Original Name: {{ name }}</p>
+
+<p>Uppercase: {{ name | uppercase }}</p>
+
+<p>Lowercase: {{ name | lowercase }}</p>
+
+<p>Titlecase: {{ name | titlecase }}</p>
+
+<p>Salary: {{ salary | currency:'INR' }}</p>
+
+<p>Joining Date: {{ joiningDate | date:'dd-MMM-yyyy' }}</p>
+
+<p>Performance: {{ performance | percent }}</p>
+
+<p>Rating: {{ rating | number:'1.2-2' }}</p>
+
+<p>Short Name: {{ name | slice:0:5 }}</p>
+
+<pre>{{ employee | json }}</pre> -->
+<!-- 
+<h2> customer Information </h2>
+<p>Policy Number: {{ policyNumber | mask }}</p>
+<p>Account Number: {{ accountNumber | mask:9 }}</p>
+<p>Mobile Number: {{ mobileNumber | mask }}</p> -->
+
+
+<!-- @for( mark of marks ; track mark){
+    <p>{{ mark }} - {{ mark | grade }}</p>
+} -->
+
+<!-- @for(size of sizes ; track size){
+    <p>{{ size }} - {{ size | fileSize }}</p>
+} -->
+
+<!-- @for(price of prices ; track price){
+    <p>{{ price }} - {{ price | discount:discounts[prices.indexOf(price)] | currency:'INR' }}</p>
+} -->
+
+<h1>Content Projection Demo</h1>
+
+<div class="card-container">
+
+    <app-card>
+
+        <h2>Employee Details</h2>
+
+        <p>Name: Rahul Sharma</p>
+        <p>Department: IT</p>
+        <p>Salary: 50000</p>
+
+    </app-card>
+
+    <app-card>
+
+        <h2>Insurance Policy</h2>
+
+        <p>Policy ID: 1001</p>
+        <p>Policy Type: Health Insurance</p>
+
+        <button>View Policy</button>
+
+    </app-card>
+
+    <app-card>
+        <h2>Product Details</h2>
+
+        <p>Product Name: Laptop</p>
+        <p>Price: 75000</p>
+        <p>Stock: Available</p>
+    </app-card>
+
+</div>
