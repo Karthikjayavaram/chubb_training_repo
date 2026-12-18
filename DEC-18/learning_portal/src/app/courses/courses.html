@@ -1,0 +1,11 @@
+<h1>Available Courses</h1>
+<a routerLink="/courses" [queryParams]="{ category: 'all' }">All</a>
+&nbsp;
+<a routerLink="/courses" [queryParams]="{ category: 'development' }">Development</a>
+&nbsp;
+<a routerLink="/courses" [queryParams]="{ category: 'cloud' }">Cloud</a>
+&nbsp;
+<a routerLink="/courses" [queryParams]="{ category: 'database' }">Database</a>
+<hr>
+<br>
+<router-outlet></router-outlet>
