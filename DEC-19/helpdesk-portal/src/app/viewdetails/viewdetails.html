@@ -1,0 +1,11 @@
+<h2> Ticket Details  </h2>
+<p><strong>ID:</strong> {{ ticket?.id }}</p>
+<p><strong>Issue:</strong> {{ ticket?.issue }}</p>
+<p><strong>Department:</strong> {{ ticket?.department }}</p>
+<p><strong>Priority:</strong> {{ ticket?.priority }}</p>
+<p><strong>Status:</strong> {{ ticket?.status }}</p> 
+
+
+<button [disabled]="!isAdmin" (click)="changeStatus()">change issue</button>
+<br><br>
+<a routerLink="/dashboard">Back to Dashboard</a>

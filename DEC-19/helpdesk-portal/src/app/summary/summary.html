@@ -1,0 +1,4 @@
+<h2>Ticket Summary</h2>
+<p>Total Tickets: {{ ticketService.tickets.length }}</p>
+<p>open Tickets: {{ ticketService.tickets.filter(ticket => ticket.status === 'open').length }}</p>
+<p>Resolved Tickets: {{ ticketService.tickets.filter(ticket => ticket.status === 'resolved').length }}</p>

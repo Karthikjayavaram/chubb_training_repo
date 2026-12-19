@@ -1,0 +1,22 @@
+<h1>IT HELP DESK PORTAL</h1>
+<a routerLink="/" >Home</a>
+&nbsp;
+<a routerLink="/dashboard" >Dashboard</a>
+&nbsp;
+
+@if(auth.isLoggedIn() && auth.role() === 'admin') {
+  <a routerLink="/admin">Admin</a>
+  &nbsp;
+}
+&nbsp;
+@if (auth.isLoggedIn()) {
+
+  <button (click)="auth.logout()">Logout</button>
+
+} @else {
+
+  <a routerLink="/login">Login</a>
+
+}
+<hr>
+<router-outlet></router-outlet>
