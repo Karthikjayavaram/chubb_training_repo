@@ -1,3 +1,37 @@
+// import { Component, inject, signal } from '@angular/core';
+// import { Router } from '@angular/router';
+// import { Auth } from '../auth';
+
+// @Component({
+//   selector: 'app-login',
+//   imports: [],
+//   templateUrl: './login.html',
+//   styleUrl: './login.css'
+// })
+// export class Login {
+
+//   auth = inject(Auth);
+//   router = inject(Router);
+
+//   errorMessage = signal('');
+
+//   login(username: string, password: string) {
+
+//     if (this.auth.login(username, password)) {
+
+//       this.router.navigate(['/payroll']);
+
+//     } else {
+
+//       this.errorMessage.set('Invalid username or password');
+
+//     }
+
+//   }
+
+// }
+
+
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Auth } from '../auth';
@@ -17,15 +51,25 @@ export class Login {
 
   login(username: string, password: string) {
 
-    if (this.auth.login(username, password)) {
+    this.errorMessage.set('');
 
-      this.router.navigate(['/payroll']);
+    this.auth.login(username, password).subscribe({
 
-    } else {
+      next: response => {
 
-      this.errorMessage.set('Invalid username or password');
+        console.log('Login successful');
 
-    }
+        this.router.navigate(['/payroll']);
+
+      },
+
+      error: err => {
+
+        this.errorMessage.set('Login failed');
+
+      }
+
+    });
 
   }
 
