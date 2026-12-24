@@ -1,0 +1,30 @@
+﻿<h1>Student Details</h1>
+
+@* <p>Name : @ViewData["Name"]</p>
+<p>Age : @ViewData["Age"]</p>
+<p>Course : @ViewData["Course"]</p>
+<p>Marks : @ViewData["Marks"]</p> *@
+
+@* @{
+	var ls = ViewData["Students"] as List<String>;
+}
+@if (ls != null)
+{
+	<ul>
+		@foreach (var s in ls)
+		{
+		 <li>@s</li>
+		}
+	</ul>
+} *@
+
+@* <p>Name : @ViewBag.Name </p>
+<p>Age :  @ViewBag.Age</p>
+<p>Course : @ViewBag.Course</p>
+<p>Marks :  @ViewBag.Marks</p> *@
+
+@* for viewbag we dont need to type cast it is dynamic *@
+@foreach(var stu in ViewBag.Students)
+{
+	<p>@stu</p>
+}
